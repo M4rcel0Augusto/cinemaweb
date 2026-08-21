@@ -1,0 +1,27 @@
+
+
+
+/* Linhas alternadas */
+#productTableBody tr.row-even,
+#comboTableBody tr.row-even {
+    background-color: #ffffff;
+}
+
+#productTableBody tr.row-odd,
+#comboTableBody tr.row-odd {
+    background-color: #f8f9fa;
+}
+
+/* Cursor interativo */
+#productTableBody tr,
+#comboTableBody tr {
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+/* Linha selecionada */
+#productTableBody tr.table-selected,
+#comboTableBody tr.table-selected {
+    background-color: #e2e3e5 !important;
+    border-left: 4px solid #0d6efd;
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gerenciamento de Combos</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/select.css}">
+</head>
+
+<body class="bg-light">
+
+<div class="container my-5">
+
+ 
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>
+                <i class="bi bi-boxes me-2"></i>
+                Combos
+            </h2>
+
+            <p class="text-muted mb-0">
+                Gerencie os combos disponíveis para venda.
+            </p>
+        </div>
+
+        <button
+            id="btnCreateCombo"
+            class="btn btn-primary">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            Criar Combo
+
+        </button>
+
+    </div>
+
+
+    
+    <div class="card shadow-sm mb-3">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover mb-0 align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Nome</th>
+
+                            <th>Preço</th>
+
+                            <th class="text-center">
+                                Ações
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="comboTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="text-center py-4 text-muted">
+
+                                <div
+                                    class="spinner-border
+                                           spinner-border-sm
+                                           me-2"
+                                    role="status">
+                                </div>
+
+                                Carregando combos...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+ 
+
+    <div class="d-flex justify-content-between">
+
+        <a
+            href="/menu"
+            class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Voltar
+
+        </a>
+
+        <button
+            id="btnViewCombo"
+            class="btn btn-outline-primary">
+
+            <i class="bi bi-eye me-1"></i>
+            Ver Combo
+
+        </button>
+
+    </div>
+
+</div>
+
+
+//pop-up de edição
+
+<div
+    class="modal fade"
+    id="editComboModal"
+    tabindex="-1"
+    aria-labelledby="editComboModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-dark text-white">
+
+                <h5
+                    class="modal-title"
+                    id="editComboModalLabel">
+
+                    <i class="bi bi-pencil-square me-2"></i>
+                    Editar Combo
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Fechar">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="editComboId">
+
+
+                <div class="mb-3">
+
+                    <label
+                        for="editComboName"
+                        class="form-label fw-bold">
+
+                        Nome do Combo *
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editComboName"
+                        class="form-control"
+                        required>
+
+                </div>
+
+
+                
+
+
+                <div class="mb-3">
+
+                    <label
+                        for="editComboPrice"
+                        class="form-label fw-bold">
+
+                        Preço de Venda *
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="editComboPrice"
+                        class="form-control"
+                        step="0.01"
+                        min="0"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btnSaveCombo"
+                    class="btn btn-success">
+
+                    <i class="bi bi-check-circle me-1"></i>
+                    Salvar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script th:src="@{/js/table-manager.js}"></script>
+
+<script th:src="@{/js/combo-list.js}"></script>
+
+</body>
+</html>

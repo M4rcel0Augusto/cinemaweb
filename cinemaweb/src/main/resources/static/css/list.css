@@ -1,0 +1,13 @@
+
+.row-even {
+    background-color: #ffffff !important;
+}
+
+.row-odd {
+    background-color: #f8f9fa !important; /* Levemente cinza */
+}
+
+
+.table-hover tbody tr:hover {
+    background-color: #e9ecef !important;
+}

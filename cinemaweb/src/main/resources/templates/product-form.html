@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5" style="max-width: 700px;">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0" id="formTitle">
+                    <i class="bi bi-box-seam me-2"></i>Novo Produto
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form id="productForm" novalidate>
+       
+                    <input type="hidden" id="productId">
+
+                    <!-- Nome do Produto -->
+                    <div class="mb-3">
+                        <label for="productName" class="form-label fw-bold">Nome do Produto *</label>
+                        <input type="text" class="form-control" id="productName" placeholder="Ex: Pipoca Grande" required>
+                    </div>
+
+                    <div class="row">
+                        <!-- Tipo do Produto enum(food,drink,ticket,other)-->
+                        <div class="col-md-6 mb-3">
+                            <label for="productType" class="form-label fw-bold">Tipo *</label>
+                            <select class="form-select" id="productType" required>
+                                <option value="" selected disabled>Selecione o tipo...</option>
+                                <option value="FOOD">Comida (FOOD)</option>
+                                <option value="DRINK">Bebida (DRINK)</option>
+                                <option value="TICKET">Ingresso (TICKET)</option>
+                                <option value="OTHER">Outro (OTHER)</option>
+                            </select>
+                        </div>
+
+                        <!-- Tamanho enum(s,m,l,xl) -->
+                        <div class="col-md-6 mb-3">
+                            <label for="size" class="form-label fw-bold">Tamanho</label>
+                            <select class="form-select" id="size">
+                                <option value="" selected>Sem tamanho</option>
+                                <option value="S">S (Pequeno)</option>
+                                <option value="M">M (Médio)</option>
+                                <option value="L">L (Grande)</option>
+                                <option value="XL">XL (Extra Grande)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Quantidade em Estoque -->
+                        <div class="col-md-4 mb-3">
+                            <label for="quantityInstock" class="form-label fw-bold">Estoque*</label>
+                            <input type="number" class="form-control" id="quantityInstock" min="0" value="0" required>
+                        </div>
+
+                        <!-- Custo un -->
+                        <div class="col-md-4 mb-3">
+                            <label for="unitCost" class="form-label fw-bold">Custo Un. (R$) *</label>
+                            <input type="number" class="form-control" id="unitCost" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+
+                        <!-- Preço un -->
+                        <div class="col-md-4 mb-3">
+                            <label for="unitPrice" class="form-label fw-bold">Preço Venda (R$) *</label>
+                            <input type="number" class="form-control" id="unitPrice" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Botões-->
+                    <div class="d-flex justify-content-between">
+                        <a href="/product" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success" id="btnSave">
+                            <i class="bi bi-check-circle me-1"></i>Salvar Produto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/product-form.js}"></script>
+</body>
+</html>
