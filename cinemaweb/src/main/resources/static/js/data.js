@@ -99,8 +99,7 @@ function renderData(data) {
 
         data.months.forEach(month => {
 
-            const row =
-                document.createElement('tr');
+            const row = document.createElement('tr');
 
 
             row.innerHTML = `
@@ -164,8 +163,7 @@ function formatMonth(value) {
     }
 
 
-    const parts =
-        value.split('-');
+    const parts =value.split('-');
 
 
     if (parts.length !== 2) {
@@ -199,7 +197,6 @@ function formatMonth(value) {
     if (month < 1 || month > 12) {
         return value;
     }
-
 
     return `${months[month - 1]} de ${year}`;
 }

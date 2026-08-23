@@ -16,8 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const modalElement =
         document.getElementById('screeningModal');
 
-    screeningModal =
-        new bootstrap.Modal(modalElement);
+    screeningModal =new bootstrap.Modal(modalElement);
 
 
     document
@@ -231,8 +230,7 @@ async function loadCombos() {
 
     try {
 
-        const response =
-            await fetch('/api/combo/search');
+        const response = await fetch('/api/combo/search');
 
         if (!response.ok) {
 
@@ -242,8 +240,7 @@ async function loadCombos() {
 
         }
 
-        const combos =
-            await response.json();
+        const combos = await response.json();
 
         renderCombos(combos);
 
@@ -267,8 +264,7 @@ async function loadCombos() {
 
 function renderCombos(combos) {
 
-    const tableBody =
-        document.getElementById('comboTableBody');
+    const tableBody = document.getElementById('comboTableBody');
 
     tableBody.innerHTML = '';
 
@@ -293,8 +289,7 @@ function renderCombos(combos) {
 
     combos.forEach((combo, index) => {
 
-        const row =
-            document.createElement('tr');
+        const row = document.createElement('tr');
 
 
         row.classList.add(
@@ -337,14 +332,11 @@ function renderCombos(combos) {
 //jCOmboBox
 async function changeItemType(event) {
 
-    const type =
-        event.target.value;
+    const type = event.target.value;
 
-    const productPanel =
-        document.getElementById('productPanel');
+    const productPanel = document.getElementById('productPanel');
 
-    const comboPanel =
-        document.getElementById('comboPanel');
+    const comboPanel = document.getElementById('comboPanel');
 
 
     if (type === 'products') {
